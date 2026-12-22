@@ -5,7 +5,7 @@ A demo of the tea storytelling app. Type the first letters of a tea's name, pick
 ## Files
 
 - `index.html` – the whole app: layout, styles, the animated background scenes and the logic.
-- `teas.json` – the tea database the app loads: 82 teas and herbal infusions, 119 stories (37 legends, 12 culture, 43 history, 27 production or sourcing).
+- `teas.json` – the tea database the app loads: 96 teas and herbal infusions, 159 stories (60 legends, 21 culture, 51 history, 27 production or sourcing).
 
 ## Running it
 
@@ -23,6 +23,7 @@ Then open http://localhost:8000 in a browser. Any static web host (for example G
 - **Finding a tea:** names that start with the typed letters come first in the current language, then matches on the other language's name or the original name. From the third letter on, any word in a name also matches, so "drag" finds Longjing (Dragon Well). Accents are ignored.
 - **Opening a tea:** the address gets `#tea-id` (for example `#da-hong-pao`), so every tea has its own link.
 - **Moving between stories:** swipe the card, use the arrows or dots, or press the left and right arrow keys.
+- **Read more:** the short "Bővebben / Read more" link under each story opens the first page in that story's `sources`, so put the best page for further reading first. The full list stays under "Források / Sources".
 - **Backgrounds:** each story names a scene in `background.scene` (for example `lake:island` or `night:moon`). The app draws these scenes in code as layered, softly animated illustrations. The full database (the spreadsheet and the database file, not this app's `teas.json`) also gives each story a short description of the ideal final picture or video, for producing real artwork later; the app does not show it.
 - **Reading time:** `reading_time_seconds` gives the reading time per story (10 seconds to about 2¼ minutes). The app does not show it.
 - **Paragraphs:** a blank line (`\n\n`) in a story's text starts a new paragraph.
