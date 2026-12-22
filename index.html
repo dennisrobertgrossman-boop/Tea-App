@@ -551,6 +551,7 @@ const Music=(()=>{
  let ctx=null,master=null,bus=null,NB=null,timer=null,S=null,curKey=null,score=null,cycle=0,step=0,nextT=0,nodes=[],on=true,gen=0,want=null,ducked=false,au=null,rg=null,rec=null;
  /* real recordings per music style; styles not listed here keep the live-composed music. gain matches the composed music's loudness */
  const REC={china:{src:"music/china-all-the-tea-in-china.mp3",gain:.35,title:"All The Tea In China",by:"Shane Ivers – silvermansound.com",lic:"CC BY 4.0"},
+  get taiwan(){return this.china},
   classical:{src:"music/classical-bach-goldberg-aria.mp3",gain:1.7,title:"J. S. Bach: Goldberg Variations – Aria",by:"Kimiko Ishizaka, Open Goldberg Variations",lic:"CC0"},
   japan:{src:"music/japan-ishikari-lore.mp3",gain:1.1,title:"Ishikari Lore",by:"Kevin MacLeod (incompetech.com)",lic:"Creative Commons: By Attribution 4.0"},
   russia:{src:"music/russia-glazunov-chant-du-menestrel.mp3",gain:1,title:"A. Glazunov: Chant du ménestrel, Op. 71",by:"Musopen",lic:"public domain"}};const fns=[],KS=new Map();

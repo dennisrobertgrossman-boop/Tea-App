@@ -27,7 +27,7 @@ Then open http://localhost:8000 in a browser. Any static web host (for example G
 - **Reading time:** `reading_time_seconds` gives the reading time per story (10 seconds to about 2¼ minutes). The app does not show it.
 - **Paragraphs:** a blank line (`\n\n`) in a story's text starts a new paragraph.
 - **Music:** real recordings for the regions picked so far (in `music/`, looped with a soft fade-in), and for the rest a tune composed live in the browser with the Web Audio API in a slow, Tai Chi-like style. It starts by itself when a tea opens; if the browser blocks sound until the first tap, the music button says so. On/off is remembered.
-  - Chinese teas: "All The Tea In China" by Shane Ivers – https://www.silvermansound.com – licensed under Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  - Chinese and Taiwanese teas: "All The Tea In China" by Shane Ivers – https://www.silvermansound.com – licensed under Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
   - Classical (Earl Grey, English Breakfast): J. S. Bach, Goldberg Variations, Aria – Kimiko Ishizaka, Open Goldberg Variations – Creative Commons Zero (CC0)
   - Japanese teas: "Ishikari Lore" Kevin MacLeod (incompetech.com) – Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
   - Russian Caravan: A. Glazunov, Chant du ménestrel, Op. 71 – Musopen – public domain
