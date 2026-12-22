@@ -30,6 +30,7 @@ Then open http://localhost:8000 in a browser. Any static web host (for example G
   - Chinese teas: "All The Tea In China" by Shane Ivers – https://www.silvermansound.com – licensed under Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
   - Classical (Earl Grey, English Breakfast): J. S. Bach, Goldberg Variations, Aria – Kimiko Ishizaka, Open Goldberg Variations – Creative Commons Zero (CC0)
   - Japanese teas: "Ishikari Lore" Kevin MacLeod (incompetech.com) – Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+  - Russian Caravan: A. Glazunov, Chant du ménestrel, Op. 71 – Musopen – public domain
   - The credit line of the playing recording is shown at the bottom of each tea page.
 - **Reading aloud:** the "Felolvasás / Read aloud" button on each story uses the device's own Hungarian or English voice (speech synthesis), highlights the paragraph being read and turns the music down meanwhile. If the device has no voice for the language, a short message says so.
 - **Favourites and "Surprise me":** the heart in the tea header saves a tea (in this browser only) and adds a "Kedvencek / Favourites" filter to the list; "Lepj meg! / Surprise me" opens a random tea that has a legend.
