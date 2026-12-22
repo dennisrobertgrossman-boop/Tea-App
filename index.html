@@ -132,8 +132,10 @@ body.reading #home{display:none}
 .tmeta svg{width:12px;height:12px;flex:none;opacity:.8}
 .spacer{flex:0 0 auto;min-height:clamp(14px,5vh,48px)}
 @media (min-width:900px){.spacer{flex:0 0 auto;min-height:3vh}}
-.pager{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;padding-bottom:4px;transition:height .35s ease}
+.pager{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;padding-bottom:4px;transition:height .35s ease,opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
 .pager::-webkit-scrollbar{display:none}
+.nav,.teafoot{transition:opacity .3s ease}
+#story.turning .pager,#story.turning .nav,#story.turning .teafoot{opacity:0;transition:opacity .15s ease}
 .slide{flex:0 0 100%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);border-radius:999px;padding:4px 12px 4px 10px}
 .badge i{width:9px;height:9px;border-radius:50%;display:block}
@@ -177,9 +179,9 @@ body.reading #home{display:none}
 .teahead.anim>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
 .teahead.anim>:nth-child(2){animation-delay:.08s}.teahead.anim>:nth-child(3){animation-delay:.16s}.teahead.anim>:nth-child(4){animation-delay:.24s}.teahead.anim>:nth-child(5){animation-delay:.32s}.teahead.anim>:nth-child(6){animation-delay:.4s}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.slide.active .badge,.slide.active h2,.slide.active .txt,.slide.active .rel{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
-.slide.active .rel{animation-delay:.04s}.slide.active h2{animation-delay:.08s}.slide.active .txt{animation-delay:.16s}
-.slide.active .txt:nth-of-type(2){animation-delay:.3s}.slide.active .txt:nth-of-type(3){animation-delay:.42s}.slide.active .txt:nth-of-type(4){animation-delay:.54s}.slide.active .txt:nth-of-type(5){animation-delay:.64s}.slide.active .txt:nth-of-type(n+6){animation-delay:.72s}
+.pager.enter .slide.active .badge,.pager.enter .slide.active h2,.pager.enter .slide.active .txt,.pager.enter .slide.active .rel{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.pager.enter .slide.active .rel{animation-delay:.04s}.pager.enter .slide.active h2{animation-delay:.08s}.pager.enter .slide.active .txt{animation-delay:.16s}
+.pager.enter .slide.active .txt:nth-of-type(2){animation-delay:.3s}.pager.enter .slide.active .txt:nth-of-type(3){animation-delay:.42s}.pager.enter .slide.active .txt:nth-of-type(4){animation-delay:.54s}.pager.enter .slide.active .txt:nth-of-type(5){animation-delay:.64s}.pager.enter .slide.active .txt:nth-of-type(n+6){animation-delay:.72s}
 .scene .mote{animation:mote 12s linear infinite;transform-box:fill-box}
 @keyframes mote{0%{transform:translate(0,0);opacity:0}20%{opacity:var(--o,.6)}80%{opacity:var(--o,.6)}100%{transform:translate(var(--dx,20px),-160px);opacity:0}}
 .scene .xfly{animation:fly 52s linear infinite}
@@ -781,13 +783,26 @@ function renderTea(tea,start){Narr.stop();current=tea;idx=Math.max(0,Math.min(st
  const n=tea.stories.length;$("pager").innerHTML=tea.stories.map((s,i)=>{const ty=TYPES[s.type];return `<article class="slide" data-i="${i}" aria-label="${esc(t("of")(i+1,n))}"><div class="slidetop"><span class="badge"><i style="background:${ty[2]}"></i>${esc(lang==="en"?ty[0]:ty[1])}</span>${Narr.ok?`<button class="narr" type="button" data-i="${i}" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.8a7 7 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>${esc(t("nar"))}</span></button>`:""}</div>${s.type==="legend"?`<p class="rel">${esc(lang==="en"?ty[3]:ty[4])}</p>`:""}<h2>${esc(s.title[lang])}</h2>${s.text[lang].split(/\n\s*\n/).map(p=>`<p class="txt">${esc(p)}</p>`).join("")}<div class="facts"><span>${esc(t("of")(i+1,n))}</span>${s.sources.length?`<a class="readmore" href="${esc(s.sources[0])}" target="_blank" rel="noopener" aria-label="${esc(t("readMore")+": "+s.title[lang])}">${esc(t("readMore"))} <span aria-hidden="true">↗</span></a>`:""}</div><details><summary>${esc(t("more"))}</summary><ul>${s.sources.map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,""))}</a></li>`).join("")}</ul></details></article>`}).join("");
  $("dots").innerHTML=n>1?tea.stories.map((s,i)=>`<button type="button" data-i="${i}" aria-label="${esc(t("of")(i+1,n))}"></button>`).join(""):"";
  $("prev").style.visibility=$("next").style.visibility=n>1?"visible":"hidden";
- document.body.classList.add("reading");requestAnimationFrame(()=>{const sl=$("pager").children[idx];if(sl)$("pager").scrollLeft=sl.offsetLeft-$("pager").offsetLeft});setActive(idx,true);observe();favBtn()}
+ document.body.classList.add("reading");cancelTurn();jumpTo(idx);setActive(idx);settle(true);favBtn()}
 let ro=null;function fitPager(){const sl=$("pager").children[idx];if(sl)$("pager").style.height=(sl.offsetHeight+4)+"px"}
-function setActive(i,force){if(!current)return;if(i===idx&&!force)return;if(Narr.active()>=0&&Narr.active()!==i)Narr.stop();idx=i;{const sl=$("pager").children[i];if(sl){if(!ro&&"ResizeObserver" in window)ro=new ResizeObserver(()=>fitPager());if(ro){ro.disconnect();ro.observe(sl)}}}const s=current.stories[i];showScene(s.background.scene,hashStr(s.id));[...$("dots").children].forEach((d,k)=>d.setAttribute("aria-current",k===i));[...$("pager").children].forEach((c,k)=>c.classList.toggle("active",k===i));$("prev").disabled=i===0;$("next").disabled=i===current.stories.length-1;fitPager()}
-let io=null;function observe(){if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setActive(+e.target.dataset.i)})},{root:$("pager"),threshold:[.6]});[...$("pager").children].forEach(c=>io.observe(c))}
-function go(i){const sl=$("pager").children[i];if(sl)sl.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"})}
-function openTea(id){const tea=TEAS.find(x=>x.id===id);if(!tea)return home();const th=$("teahead");th.classList.remove("anim");renderTea(tea,0);void th.offsetWidth;th.classList.add("anim");window.scrollTo(0,0);Music.play(tea.music,tea.id)}
-function home(){Narr.stop();current=null;document.body.classList.remove("reading");showScene("mountains:mist",42);Music.stop()}
+/* Paging. setActive() only marks the current story, so it is safe in the middle of a swipe. settle() does the
+   work that would disturb the movement (background, card height, scroll position) once the card has come to rest. */
+let settled=-1,turnTo=null,turnTm=0,restTm=0;
+const slideX=i=>{const c=$("pager").children;return c[i].offsetLeft-c[0].offsetLeft};
+function jumpTo(i){$("pager").scrollLeft=slideX(i)}
+function cancelTurn(){clearTimeout(turnTm);clearTimeout(restTm);turnTo=null;$("story").classList.remove("turning")}
+function setActive(i){if(Narr.active()>=0&&Narr.active()!==i)Narr.stop();idx=i;[...$("dots").children].forEach((d,k)=>d.setAttribute("aria-current",k===i));[...$("pager").children].forEach((c,k)=>c.classList.toggle("active",k===i));$("prev").disabled=i===0;$("next").disabled=i===current.stories.length-1}
+function settle(force){if(!current||(idx===settled&&!force))return;settled=idx;const s=current.stories[idx];showScene(s.background.scene,hashStr(s.id));if(!ro&&"ResizeObserver" in window)ro=new ResizeObserver(()=>fitPager());if(ro){ro.disconnect();ro.observe($("pager").children[idx])}fitPager()}
+function toStoryTop(behavior){const y=$("pager").getBoundingClientRect().top;if(y<0)window.scrollTo({top:Math.max(0,window.scrollY+y-12),behavior})}
+function atRest(){if(!current||turnTo!==null)return;if(Math.abs($("pager").scrollLeft-slideX(idx))>3)return;if(idx!==settled){settle();toStoryTop(calm()?"auto":"smooth")}}
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("pager").addEventListener("scroll",()=>{if(!current||turnTo!==null)return;const n=current.stories.length,step=n>1?slideX(1):1,i=Math.max(0,Math.min(n-1,Math.round($("pager").scrollLeft/step)));if(i!==idx){$("pager").classList.remove("enter");setActive(i)}clearTimeout(restTm);restTm=setTimeout(atRest,100)},{passive:true});
+/* Buttons, dots and arrow keys: fade out, swap everything while nothing is visible, fade in. */
+function go(i){if(!current||i<0||i>=current.stories.length)return;if(turnTo!==null){turnTo=i;return}if(i===idx)return;const st=$("story"),pg=$("pager");turnTo=i;st.classList.add("turning");
+ turnTm=setTimeout(()=>{const from=idx,to=turnTo;pg.classList.remove("enter");pg.style.transition="none";setActive(to);jumpTo(to);settle();toStoryTop("auto");pg.style.transform=`translateX(${to<from?-28:28}px)`;void pg.offsetHeight;pg.style.transition=pg.style.transform="";st.classList.remove("turning");turnTo=null},calm()?0:150)}
+const step=d=>go((turnTo===null?idx:turnTo)+d);
+function openTea(id){const tea=TEAS.find(x=>x.id===id);if(!tea)return home();const th=$("teahead");th.classList.remove("anim");$("pager").classList.remove("enter");renderTea(tea,0);void th.offsetWidth;th.classList.add("anim");$("pager").classList.add("enter");window.scrollTo(0,0);Music.play(tea.music,tea.id)}
+function home(){Narr.stop();cancelTurn();current=null;document.body.classList.remove("reading");showScene("mountains:mist",42);Music.stop()}
 const noteI=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5v8.1a2.3 2.3 0 1 0 1.4 2.1V5.6l6-1.4v5.1a2.3 2.3 0 1 0 1.4 2.1V1.2Z" fill="currentColor"/></svg>`;
 function musicBtn(){const b=$("music"),on=Music.isOn(),st=Music.state();b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",st==="blocked"?t("mTap"):on?t("mOff"):t("mOn"));b.classList.toggle("playing",st==="playing");b.classList.toggle("blocked",st==="blocked");$("musicText").textContent=st==="blocked"?t("mTap"):t("music");}
 Music.onChange(musicBtn);
@@ -803,9 +818,9 @@ $("pager").addEventListener("click",e=>{const b=e.target.closest(".narr");if(b){
 $("fav").onclick=()=>{if(!current)return;const k=FAV.indexOf(current.id);if(k>=0)FAV.splice(k,1);else FAV.push(current.id);saveFav();favBtn();const b=$("fav");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");renderChips();renderList()};
 $("surprise").onclick=()=>{if(!TEAS.length)return;const pool=TEAS.filter(x=>x.stories.some(s=>s.type==="legend"));const src=pool.length?pool:TEAS;const x=src[Math.floor(Math.random()*src.length)];Music.unlock();if(location.hash==="#"+x.id)route();else location.hash=x.id};
 window.addEventListener("pagehide",()=>Narr.stop());
-$("prev").onclick=()=>go(idx-1);$("next").onclick=()=>go(idx+1);
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 $("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
-document.addEventListener("keydown",e=>{if(!current||e.target.matches("input"))return;if(e.key==="ArrowRight"){e.preventDefault();go(idx+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(idx-1)}else if(e.key==="Escape")location.hash=""});
+document.addEventListener("keydown",e=>{if(!current||e.target.matches("input"))return;if(e.key==="ArrowRight"){e.preventDefault();step(1)}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}else if(e.key==="Escape")location.hash=""});
 /* type-ahead: names that start with the typed letters first, then names with a word that starts with them */
 let SUG=[],act=-1;
 function findTeas(q){const nq=norm(q.trim());if(!nq)return [];const other=lang==="en"?"hu":"en",a=[],b=[],c=[];for(const x of TEAS){if(norm(x.names[lang]).startsWith(nq))a.push(x);else if(nq.length>1&&[x.names[other],x.names.romanization,x.names.original].map(norm).some(n=>n.startsWith(nq)))b.push(x);else if(nq.length>2&&[x.names.en,x.names.hu,x.names.romanization].map(norm).some(n=>n.split(/[\s()\-–,\/'"“”„.]+/).some(w=>w&&w.startsWith(nq))))c.push(x)}const by=(p,q2)=>p.names[lang].localeCompare(q2.names[lang],lang);return a.sort(by).concat(b.sort(by),c.sort(by))}
