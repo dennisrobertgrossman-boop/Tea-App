@@ -124,13 +124,13 @@ body.reading .shade{background:linear-gradient(to bottom,rgba(6,14,11,.78) 0,rgb
 body.reading #story{display:flex}
 body.reading #home{display:none}
 .teahead{padding:4px 0 0}
-.orig{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:300;letter-spacing:-.01em;margin:6px 0 6px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.tname{font-size:20px;font-weight:600;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.tmean{font-size:14px;color:#dfe6e0;margin:2px 0 0;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.tmeta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0;font-size:14px;color:#e5e9e3;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.tline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:4px 0 0;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.orig{font-size:15px;line-height:1.3;color:#d5ddd6}
+.tname{font-size:18px;font-weight:600}
+.tmeta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:3px 0 0;font-size:12.5px;color:#cfd8d1;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .tmeta span{display:inline-flex;align-items:center;gap:5px}
-.tmeta svg{width:14px;height:14px;flex:none}
-.spacer{flex:1;min-height:24vh}
+.tmeta svg{width:12px;height:12px;flex:none;opacity:.8}
+.spacer{flex:0 0 auto;min-height:clamp(14px,5vh,48px)}
 @media (min-width:900px){.spacer{flex:0 0 auto;min-height:3vh}}
 .pager{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;padding-bottom:4px;transition:height .35s ease}
 .pager::-webkit-scrollbar{display:none}
@@ -168,7 +168,10 @@ body.reading #home{display:none}
 .arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.35);display:grid;place-items:center}
 .arrow:disabled{opacity:.3;cursor:default}
 .arrow svg{width:20px;height:20px}
-.tmusic{margin-top:4px}
+.teafoot{margin:16px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.teafoot .summary{font-size:13.5px;color:#d3dbd4;margin:0}
+.credit{font-size:12px;color:var(--mute);margin:6px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.credit:empty{display:none}
 .teahead.anim>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
 .teahead.anim>:nth-child(2){animation-delay:.08s}.teahead.anim>:nth-child(3){animation-delay:.16s}.teahead.anim>:nth-child(4){animation-delay:.24s}.teahead.anim>:nth-child(5){animation-delay:.32s}.teahead.anim>:nth-child(6){animation-delay:.4s}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -186,7 +189,7 @@ body.reading #home{display:none}
 @keyframes robe{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 .scene .xshine{animation:tw 3.5s ease-in-out infinite alternate}
 .summary{font-size:15px;color:#e9ede7;margin:10px 0 0;max-width:60ch;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-@media (max-width:600px){.slide{padding:18px 16px 14px}.slide p.txt{font-size:16.5px}.summary{font-size:14px}}
+@media (max-width:600px){.slide{padding:18px 16px 14px}.slide p.txt{font-size:16.5px}}
 </style>
 </head>
 <body>
@@ -270,12 +273,8 @@ body.reading #home{display:none}
   <div><button type="button" class="iconbtn" id="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="backText">Összes tea</span></button></div>
   <div class="teahead" id="teahead">
     <button class="favbtn" id="fav" type="button" aria-pressed="false" aria-label="Kedvencekhez adás"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s-6.5-4.1-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 12.9 10 17 10 17Z" fill="currentColor"/></svg></button>
-    <p class="orig" id="tOrig"></p>
-    <p class="tname" id="tName"></p>
-    <p class="tmean" id="tMean"></p>
+    <p class="tline"><span class="tname" id="tName"></span><span class="orig" id="tOrig" lang=""></span></p>
     <div class="tmeta" id="tMeta"></div>
-    <p class="tmeta tmusic" id="tMusic"></p>
-    <p class="summary" id="tSum"></p>
   </div>
   <div class="spacer"></div>
   <div class="pager" id="pager" tabindex="0" aria-label="Stories"></div>
@@ -284,6 +283,7 @@ body.reading #home{display:none}
     <div class="dots" id="dots"></div>
     <button type="button" class="arrow" id="next" aria-label="Következő történet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
   </div>
+  <div class="teafoot"><p class="summary" id="tSum"></p><p class="credit" id="tMusic"></p></div>
 </section>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -548,13 +548,16 @@ const Music=(()=>{
   bayan:{mul:1,wave:"square",det:7,cut:1800,hp:150,vib:0,vd:0,port:.02,att:.08,rel:.3,gain:.032},
   danbau:{mul:1,wave:"sine",h2:.22,cut:3000,vib:4.2,vd:.014,port:.24,att:.01,rel:.6,gain:.15,pluck:1},
   ep:{ep:1}};
- let ctx=null,master=null,bus=null,NB=null,timer=null,S=null,curKey=null,score=null,cycle=0,step=0,nextT=0,nodes=[],on=true,gen=0,want=null,ducked=false;const fns=[],KS=new Map();
+ let ctx=null,master=null,bus=null,NB=null,timer=null,S=null,curKey=null,score=null,cycle=0,step=0,nextT=0,nodes=[],on=true,gen=0,want=null,ducked=false,au=null,rg=null,rec=null;
+ /* real recordings per music style; styles not listed here keep the live-composed music. gain matches the composed music's loudness */
+ const REC={china:{src:"music/china-all-the-tea-in-china.mp3",gain:.35,title:"All The Tea In China",by:"Shane Ivers – silvermansound.com",lic:"CC BY 4.0"},
+  classical:{src:"music/classical-bach-goldberg-aria.mp3",gain:1.7,title:"J. S. Bach: Goldberg Variations – Aria",by:"Kimiko Ishizaka, Open Goldberg Variations",lic:"CC0"}};const fns=[],KS=new Map();
  try{on=localStorage.getItem("teaMusic")!=="off"}catch(e){}
  const R=Math.random,sem=s=>Math.pow(2,s/12),emit=()=>fns.forEach(f=>{try{f()}catch(e){}});
  const LEVEL=.62;
  /* loudness trims per style, measured with scripts/test_levels.py (target: about -26 dBFS on average) */
  const TRIM={china:1.07,taiwan:.84,japan:.82,korea:.52,himalaya:.52,india:.46,seasia:.56,city:.89,africa:.94,arabic:.7,andes:.62,europe:.8,classical:1.17,russia:.95};
- const lvl=()=>LEVEL*(S?(TRIM[S.style]||1):1);
+ const lvl=()=>rec?rec.gain:LEVEL*(S?(TRIM[S.style]||1):1),G=()=>rec?rg:master;
  function seeded(seed){let s=(seed%2147483647)||7;return()=>(s=s*16807%2147483647)/2147483647}
  function hs(t){let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%2147483647;return h||1}
  /* ---- the tea's own musical spec ---- */
@@ -562,7 +565,7 @@ const Music=(()=>{
   const pick=a=>a[Math.floor(r()*a.length)],scale=o.scale||pick(st.scales),key=pick(st.keys),leads=o.lead||pick(st.leads);
   return {style:B,scale,root:st.root*sem(key),bpm:st.bpm+Math.round((r()-.5)*6),lead1:leads[0],lead2:leads[1]||leads[0],acc:o.acc||pick(st.accs),accMode:o.accMode||st.accMode||"arp",
    pad:st.pad,amb:o.amb||st.amb,bell:st.bell,gliss:st.gliss,bowls:st.bowls,perc:st.perc,bass:st.bass,prog:pick(st.progs===PD?PD:(scale.length===5?P5:P7)),arp:Math.floor(r()*4),seed:(id||B)}}
- function label(theme,id){const s=spec(theme,id),L=[...new Set([s.lead1,s.lead2])],nm=(k,l)=>(IN[k]||[k,k])[l];
+ function label(theme,id){const rc=REC[STY[theme]?theme:"china"];if(rc){const c="„"+rc.title+"” – "+rc.by+" ("+rc.lic+")";return [c,c]}const s=spec(theme,id),L=[...new Set([s.lead1,s.lead2])],nm=(k,l)=>(IN[k]||[k,k])[l];
   const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
   const acc=L.includes(s.acc)?null:s.acc;return [cap(L.map(k=>nm(k,0)).join(" and ")+(acc?" with "+nm(acc,0):"")),cap(L.map(k=>nm(k,1)).join(" és ")+(acc?", "+nm(acc,1)+" kísérettel":""))]}
  /* ---- audio graph ---- */
@@ -572,10 +575,11 @@ const Music=(()=>{
    const sr=ctx.sampleRate,len=Math.floor(sr*4.2),ir=ctx.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<len;i++){const k=i/len,a=.5-.45*k;y+=a*((R()*2-1)-y);d[i]=y*Math.pow(1-k,2.2)}}
    const rv=ctx.createConvolver();rv.buffer=ir;const send=ctx.createGain();send.gain.value=.5;bus.connect(send);send.connect(rv);rv.connect(master);
    NB=ctx.createBuffer(1,sr*2,sr);const nd=NB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
-   ctx.onstatechange=()=>{if(ctx.state==="running"&&want&&on&&!timer)start(want);emit()}}
+   ctx.onstatechange=()=>{if(ctx.state==="running"&&want&&on&&!timer)start(want);emit()};
+   try{au=new Audio();au.preload="none";au.loop=true;au.crossOrigin="anonymous";const src=ctx.createMediaElementSource(au);rg=ctx.createGain();rg.gain.value=0;src.connect(rg);rg.connect(ctx.destination)}catch(e){au=null}}
   return true}
- function unlock(){if(!ensure())return;try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}if(ctx.state!=="running"){try{ctx.resume().then(()=>{if(want&&on&&!timer)start(want);emit()},()=>{})}catch(e){}}}
- function ramp(v,s){const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(v,n+s)}
+ function unlock(){if(!ensure())return;try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}if(ctx.state!=="running"){try{ctx.resume().then(()=>{if(want&&on&&!timer)start(want);emit()},()=>{})}catch(e){}}else if(want&&on&&!timer)start(want)}
+ function ramp(v,s){const n=ctx.currentTime,g=G().gain;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+s)}
  function env(g,t,a,p,dur){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,p),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
  function O(type,f,t,end){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.start(t);o.stop(end);return o}
  /* ---- Karplus-Strong plucked strings, cached per pitch ---- */
@@ -695,16 +699,19 @@ const Music=(()=>{
   if(S.perc)try{PERC[S.perc](pos,bar,t,d)}catch(e){}
   if((S.amb==="birds"||S.amb==="forest")&&R()<.025)chirp(t+R()*d)}
  function loop(){if(!S||!ctx||ctx.state!=="running")return;const d=60/S.bpm/2;if(nextT<ctx.currentTime)nextT=ctx.currentTime+.05;while(nextT<ctx.currentTime+(document.hidden?1.5:.3)){tick(nextT,d);nextT+=d;step++}}
- function start(key){halt();const [theme,id]=key.split("|");S=spec(theme,id);curKey=key;cycle=0;step=0;KS.clear();score=compose(S);nextT=ctx.currentTime+.15;
+ function start(key){halt();const [theme,id]=key.split("|");S=spec(theme,id);curKey=key;
+  if(REC[S.style]&&au){rec=REC[S.style];const g=gen,url=new URL(rec.src,location.href).href;if(au.src!==url){au.src=url;au.currentTime=0}rg.gain.cancelScheduledValues(ctx.currentTime);rg.gain.setValueAtTime(0,ctx.currentTime);timer=setInterval(()=>{},60000);
+   const p=au.play();if(p&&p.then)p.then(()=>{if(g!==gen&&want!==key)return;ramp(ducked?lvl()*.3:lvl(),2.5);emit()},()=>{if(curKey===key){halt();emit()}});else ramp(ducked?lvl()*.3:lvl(),2.5);emit();return}cycle=0;step=0;KS.clear();score=compose(S);nextT=ctx.currentTime+.15;
   if(S.pad==="drone"){[[S.root/2,.02],[S.root*sem(7)/2,.014]].forEach(([f,g])=>sustain(f,g,"triangle",650))}
   if(S.style==="himalaya")sustain(S.root/4,.022,"sine",900);
   amb(S.amb);
   master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(0,ctx.currentTime);master.gain.linearRampToValueAtTime(ducked?lvl()*.3:lvl(),ctx.currentTime+3);timer=setInterval(loop,50);loop();emit()}
- function halt(){if(timer){clearInterval(timer);timer=null}nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];S=null;curKey=null}
+ function halt(){if(timer){clearInterval(timer);timer=null}if(rec){try{au.pause()}catch(e){}rg.gain.cancelScheduledValues(ctx.currentTime);rg.gain.setValueAtTime(0,ctx.currentTime);rec=null}nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];S=null;curKey=null}
  function play(theme,id){const key=theme+"|"+(id||"");want=key;if(!on){emit();return}if(!ensure()){emit();return}if(curKey===key&&timer){gen++;ramp(ducked?lvl()*.3:lvl(),.6);emit();return}if(ctx.state!=="running"){unlock();emit();return}const g=++gen;if(timer){ramp(0,.5);setTimeout(()=>{if(g===gen&&want===key)start(key)},560)}else start(key)}
  function stop(){want=null;const g=++gen;if(!ctx||!timer){emit();return}ramp(0,1.2);setTimeout(()=>{if(g===gen){halt();emit()}},1300)}
  return{
   unlock,stop,label,
+  credit(theme){const rc=REC[STY[theme]?theme:"china"];return rc?"„"+rc.title+"” – "+rc.by+" ("+rc.lic+")":null},
   play,
   toggle(){on=!on;try{localStorage.setItem("teaMusic",on?"on":"off")}catch(e){}if(on){unlock();if(want){const [th,id]=want.split("|");play(th,id)}}else{const w=want;stop();want=w}emit();return on},
   duck(v){ducked=v;if(ctx&&timer&&on&&want)ramp(v?lvl()*.3:lvl(),.5)},
@@ -755,8 +762,8 @@ function gly(x){const g=glyph(x),n=[...g].length;return `<span class="glyph" sty
 const pin=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5C3.5 9.5 8 14.5 8 14.5s4.5-5 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="currentColor"/></svg>`;
 const leafI=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5C4 5 3.5 9 5.5 12.5 7.4 15 11 14.2 12.4 11 14 7 11.5 3.5 8 1.5Z" fill="currentColor"/></svg>`;
 function renderTea(tea,start){Narr.stop();current=tea;idx=Math.max(0,Math.min(start||0,tea.stories.length-1));
- $("tOrig").textContent=tea.names.original;$("tName").textContent=tea.names[lang];const mn=tea.meaning[lang]||"",nmL=norm(tea.names[lang]);$("tMean").textContent=mn&&!nmL.includes(norm(mn))&&!norm(mn).includes(nmL)?t("mean")+mn:"";
- $("tMeta").innerHTML=`<span>${pin}${esc(tea.origin.region[lang])}, ${esc(tea.origin.country[lang])}</span><span>${leafI}${esc(catName(tea.category))}</span>`;$("tSum").textContent=tea.summary[lang];const mL=Music.label(tea.music,tea.id);$("tMusic").innerHTML=mL?`<span>${noteI}${esc(t("musicPre")+(lang==="en"?mL[0]:mL[1]))}</span>`:"";
+ const og=tea.names.original;$("tName").textContent=tea.names[lang];$("tOrig").textContent=norm(og)===norm(tea.names[lang])?"":og;const mn=tea.meaning[lang]||"",nmL=norm(tea.names[lang]),mnS=mn&&!nmL.includes(norm(mn))&&!norm(mn).includes(nmL)?t("mean")+mn:"";
+ $("tMeta").innerHTML=`<span>${pin}${esc(tea.origin.region[lang])}, ${esc(tea.origin.country[lang])}</span><span>${leafI}${esc(catName(tea.category))}</span>${mnS?`<span>${esc(mnS)}</span>`:""}`;$("tSum").textContent=tea.summary[lang];const mc=Music.credit(tea.music);$("tMusic").textContent=mc?t("musicPre")+mc:"";
  const n=tea.stories.length;$("pager").innerHTML=tea.stories.map((s,i)=>{const ty=TYPES[s.type];return `<article class="slide" data-i="${i}" aria-label="${esc(t("of")(i+1,n))}"><div class="slidetop"><span class="badge"><i style="background:${ty[2]}"></i>${esc(lang==="en"?ty[0]:ty[1])}</span>${Narr.ok?`<button class="narr" type="button" data-i="${i}" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.8a7 7 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>${esc(t("nar"))}</span></button>`:""}</div>${s.type==="legend"?`<p class="rel">${esc(lang==="en"?ty[3]:ty[4])}</p>`:""}<h2>${esc(s.title[lang])}</h2>${s.text[lang].split(/\n\s*\n/).map(p=>`<p class="txt">${esc(p)}</p>`).join("")}<div class="facts"><span>${esc(t("of")(i+1,n))}</span></div><details><summary>${esc(t("more"))}</summary><ul>${s.sources.map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,""))}</a></li>`).join("")}</ul></details></article>`}).join("");
  $("dots").innerHTML=n>1?tea.stories.map((s,i)=>`<button type="button" data-i="${i}" aria-label="${esc(t("of")(i+1,n))}"></button>`).join(""):"";
  $("prev").style.visibility=$("next").style.visibility=n>1?"visible":"hidden";
@@ -768,7 +775,7 @@ function go(i){const sl=$("pager").children[i];if(sl)sl.scrollIntoView({behavior
 function openTea(id){const tea=TEAS.find(x=>x.id===id);if(!tea)return home();const th=$("teahead");th.classList.remove("anim");renderTea(tea,0);void th.offsetWidth;th.classList.add("anim");window.scrollTo(0,0);Music.play(tea.music,tea.id)}
 function home(){Narr.stop();current=null;document.body.classList.remove("reading");showScene("mountains:mist",42);Music.stop()}
 const noteI=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5v8.1a2.3 2.3 0 1 0 1.4 2.1V5.6l6-1.4v5.1a2.3 2.3 0 1 0 1.4 2.1V1.2Z" fill="currentColor"/></svg>`;
-function musicBtn(){const b=$("music"),on=Music.isOn(),st=Music.state();b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",st==="blocked"?t("mTap"):on?t("mOff"):t("mOn"));b.classList.toggle("playing",st==="playing");b.classList.toggle("blocked",st==="blocked");$("musicText").textContent=st==="blocked"?t("mTap"):t("music");if(current){const m=Music.label(current.music,current.id);$("tMusic").innerHTML=m?`<span>${noteI}${esc(t("musicPre")+(lang==="en"?m[0]:m[1]))}</span>`:""}}
+function musicBtn(){const b=$("music"),on=Music.isOn(),st=Music.state();b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",st==="blocked"?t("mTap"):on?t("mOff"):t("mOn"));b.classList.toggle("playing",st==="playing");b.classList.toggle("blocked",st==="blocked");$("musicText").textContent=st==="blocked"?t("mTap"):t("music");}
 Music.onChange(musicBtn);
 $("music").onclick=()=>{if(Music.state()==="blocked")Music.unlock();else Music.toggle();musicBtn()};
 ["pointerdown","keydown","touchend"].forEach(ev=>document.addEventListener(ev,()=>{if(Music.isOn())Music.unlock()},true));
