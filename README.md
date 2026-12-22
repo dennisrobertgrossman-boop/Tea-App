@@ -5,7 +5,7 @@ A demo of the tea storytelling app. Type the first letters of a tea's name, pick
 ## Files
 
 - `index.html` – the whole app: layout, styles, the animated background scenes and the logic.
-- `teas.json` – the tea database the app loads: 96 teas and herbal infusions, 159 stories (58 legends, 21 culture, 53 history, 27 production or sourcing).
+- `teas.json` – the tea database the app loads: 96 teas and herbal infusions, 159 stories (60 legends, 21 culture, 51 history, 27 production or sourcing).
 
 ## Running it
 
